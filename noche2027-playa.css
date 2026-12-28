@@ -1,0 +1,92 @@
+/* Noche 2027 · Playa · tokens y componentes
+   Fuentes, en <head>:
+   https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;600&display=swap
+   Los tokens y clases compartidos son idénticos en las dos hojas. */
+:root {
+  --color-noche: #070b22;
+  --color-indigo: #0f1b45;
+  --color-cobalto: #1d3570;
+  --color-horizonte: #3a5a94;
+  --color-luna: #fff0c2;
+  --color-texto: #fdf8e6;
+  --color-oro: #ffd166;
+  --color-coral: #ff6b6b;
+  --color-turquesa: #64dfdf;
+  --playa-mar-1: #284a7c;
+  --playa-mar-2: #142a55;
+  --playa-mar-3: #0a1634;
+  --playa-espuma: #cfe9ee;
+  --playa-arena-1: #7a6357;
+  --playa-arena-2: #3b2f3a;
+  --playa-silueta: #090b18;
+  --playa-luz-borde: #2f4a6e;
+  --playa-costa: #101a3a;
+  --playa-sombra-luna: #b98f6a;
+  --playa-fuego-1: #e0482c;
+  --playa-fuego-2: #ff9a2e;
+  --playa-fuego-3: #ffe58a;
+  --playa-tronco-1: #3a2018;
+  --playa-tronco-2: #4d2a1c;
+
+  --font-display: 'Silkscreen', 'Pixelify Sans', monospace;
+  --font-body: 'Space Grotesk', 'Work Sans', system-ui, sans-serif;
+  --fw-regular: 400; --fw-semibold: 600; --fw-bold: 700;
+  --fs-contador: 56px; --fs-titular: 40px; --fs-hora: 28px; --fs-barra: 22px;
+  --fs-seccion: 22px; --fs-marca: 20px; --fs-texto: 18px; --fs-ui: 16px; --fs-etiqueta: 14px;
+  --lh: 1.1;
+  --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px;
+  --space-5: 32px; --space-6: 48px; --space-7: 64px; --space-8: 96px;
+  --margen: var(--space-4);
+  --max-pagina: 1440px; --alto-nav: 72px; --alto-barra: 96px; --alto-final: 320px; --toque: 48px;
+  --radio: 0; --borde: 4px;
+  --notch-4: polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));
+  --notch-8: polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px));
+  --sombra-pixel: 8px 8px 0 #00000099;
+  --brillo-oro: 0 0 32px #ffd16666;
+}
+@media (min-width: 600px) { :root { --margen: var(--space-5); --fs-contador: 72px; --fs-titular: 72px; --fs-hora: 36px; --fs-barra: 36px; --alto-barra: 104px; --alto-final: 340px; } }
+@media (min-width: 1024px) { :root { --margen: var(--space-6); --fs-contador: 92px; --alto-final: 400px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--color-noche); color: var(--color-texto); font: 400 var(--fs-texto)/1.4 var(--font-body); }
+.pagina { max-width: var(--max-pagina); margin-inline: auto; }
+.display { font-family: var(--font-display); font-weight: 400; line-height: var(--lh); font-variant-numeric: tabular-nums; }
+
+.nav { height: var(--alto-nav); display: flex; align-items: center; justify-content: space-between; padding-inline: var(--margen); background: var(--color-noche); }
+.nav__marca { display: flex; align-items: center; gap: 12px; font: 400 var(--fs-marca) var(--font-display); }
+.nav__links { display: flex; gap: var(--space-5); }
+.nav__links a { color: var(--color-texto); text-decoration: none; font-size: var(--fs-ui); line-height: 44px; }
+@media (max-width: 599px) { .nav__links { gap: 12px; } .nav__links .solo-ancho { display: none; } }
+
+.escena { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; }
+.escena > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+@media (min-width: 600px) { .escena { aspect-ratio: 6 / 5; } }
+@media (min-width: 1024px) { .escena { aspect-ratio: 8 / 5; } }
+
+.icono { width: 40px; height: 40px; shape-rendering: crispEdges; fill: currentColor; }
+.boton { display: inline-flex; align-items: center; min-height: var(--toque); padding: 0 var(--space-4); border: 0; cursor: pointer; text-decoration: none; font: 400 var(--fs-ui) var(--font-display); background: var(--color-oro); color: var(--color-noche); clip-path: var(--notch-4); }
+.boton--secundario { background: var(--color-indigo); color: var(--color-texto); }
+.boton:hover, .nav__links a:hover { filter: brightness(1.15); }
+.boton:active { transform: translateY(2px); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--color-turquesa); outline-offset: 3px; }
+/* clip-path recorta el contorno: en los botones el foco va por dentro */
+.boton:focus-visible { outline-offset: -7px; outline-color: var(--color-noche); }
+.boton--secundario:focus-visible { outline-color: var(--color-turquesa); }
+
+.parpadeo-a { animation: parpadeo 3.1s steps(1) infinite; }
+.parpadeo-b { animation: parpadeo 4.7s steps(1) 1.3s infinite; }
+.parpadeo-c { animation: parpadeo 6.3s steps(1) 2.2s infinite; }
+@keyframes parpadeo { 0%, 100% { opacity: 1; } 55%, 80% { opacity: .15; } }
+.fuego { position: absolute; aspect-ratio: 1; pointer-events: none; image-rendering: pixelated; animation: estallido 3.6s steps(9) infinite; }
+.fuego--desfasado { animation-delay: 1.4s; }
+@keyframes estallido { 0% { transform: scale(.15); opacity: 0; } 8% { opacity: 1; } 45% { transform: scale(1); opacity: 1; } 75%, 100% { transform: scale(1.08) translateY(8px); opacity: 0; } }
+.panel { position: absolute; left: var(--margen); top: 24px; width: 378px; padding: var(--space-4); background: #070b22e0; clip-path: var(--notch-8); }
+.contador { display: flex; gap: var(--space-4); text-align: center; }
+.contador__cifra { display: block; font: 400 var(--fs-contador)/var(--lh) var(--font-display); }
+.contador__unidad { font-size: var(--fs-etiqueta); }
+.hora { font-size: var(--fs-ui); margin-top: var(--space-3); }
+.hora time { font: 400 var(--fs-hora) var(--font-display); color: var(--color-oro); margin-left: var(--space-2); }
+.contador--final { color: var(--color-coral); }
+@media (min-width: 1024px) { .panel { top: 40px; width: 478px; } }
+@media (max-width: 599px) { .panel { position: static; background: var(--color-noche); clip-path: none; width: auto; padding: var(--space-4); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noche 2027 · Playa</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;600&display=swap">
+  <link rel="stylesheet" href="noche2027-playa.css">
+  <link rel="stylesheet" href="pagina.css">
+</head>
+<body>
+  <div class="pagina">
+    <nav class="nav" aria-label="Principal">
+      <div class="nav__marca">
+        <svg class="icono" style="width:28px;height:28px;color:var(--color-luna)" viewBox="0 0 8 8" aria-hidden="true"><path d="M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1z"/></svg>
+        Noche 2027
+      </div>
+      <div class="nav__links"><button id="pantalla" class="boton boton--secundario" type="button">Pantalla completa</button></div>
+    </nav>
+    <main id="playa" class="playa">
+      <section class="panel" aria-label="Cuenta atrás">
+        <h1 id="titulo">Falta para 2027</h1>
+        <p id="feliz" class="feliz" aria-live="polite"></p>
+        <div id="contador" class="contador">
+          <div id="dias"><span id="d" class="contador__cifra">00</span><span class="contador__unidad">días</span></div>
+          <div><span id="h" class="contador__cifra">00</span><span class="contador__unidad">horas</span></div>
+          <div><span id="m" class="contador__cifra">00</span><span class="contador__unidad">minutos</span></div>
+          <div><span id="s" class="contador__cifra">00</span><span class="contador__unidad">segundos</span></div>
+        </div>
+        <p class="hora">Hora en Costa Rica <time id="hora">--:--:--</time></p>
+      </section>
+      <div class="escena">
+        <canvas id="escena" role="img" aria-label="Playa de noche con luna llena reflejada en el mar, fuegos artificiales, palmeras y personas alrededor de una fogata"></canvas>
+      </div>
+    </main>
+  </div>
+  <script src="escena-datos.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
