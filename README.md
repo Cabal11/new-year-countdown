@@ -4,10 +4,10 @@ A pixel-art New Year's countdown set on a quiet beach at night. It shows a live 
 
 ## Preview
 
-<!-- Add screenshots here when available, for example:
-![Desktop preview](docs/screenshots/desktop.png)
-![Mobile preview](docs/screenshots/mobile.png)
--->
+
+![Desktop preview](docs/new-year.png)
+
+
 
 ## Features
 
