@@ -3,19 +3,49 @@
   const canvas = $('escena'), ctx = canvas.getContext('2d');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
   const COL = ['#ff6b6b', '#ffd166', '#64dfdf'];
-  let w, cfg, base, luces, palmas, frente, ancho, dx = 0;
+  const GRUPOS = [[3.1, 0], [4.7, 1.3], [6.3, 2.2]];
+  let w, cfg, base, palmas, frente, ancho, dx = 0, epoca = 0, estrellas = [];
   const completa = matchMedia('(min-width:900px) and (orientation:landscape)');
 
   const img = src => Object.assign(new Image(), { src, onload: () => pintar(performance.now()) });
   function elegir() {
-    const ancha = completa.matches;
+    const turno = ++epoca, ancha = completa.matches;
     const n = ancha ? 'ancho' : matchMedia('(min-width:600px)').matches ? 240 : 160;
     cfg = window.ESCENAS[n];
     ancho = n === 'ancho' ? 520 : n;
+    estrellas = [];
     frente = cfg.frente ? img(cfg.frente) : null;
-    base = img(cfg.base); luces = cfg.luces.map(img);
+    base = img(cfg.base);
+    cfg.luces.forEach((src, capa) => {
+      const im = new Image();
+      im.onload = () => {
+        if (turno !== epoca) return;
+        leerLuces(im, capa);
+        pintar(performance.now());
+      };
+      im.src = src;
+    });
     palmas = cfg.palmas ? { izq: img(cfg.palmas.izq), der: img(cfg.palmas.der) } : null;
     ajustar();
+  }
+  // Convierte cada capa de luces en píxeles con período y fase propios
+  function leerLuces(im, capa) {
+    const c = document.createElement('canvas');
+    c.width = im.naturalWidth; c.height = im.naturalHeight;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(im, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height).data;
+    for (let p = 0; p < d.length; p += 4) {
+      if (!d[p + 3]) continue;
+      const i = p / 4;
+      estrellas.push({
+        x: i % c.width, y: Math.floor(i / c.width),
+        color: `rgb(${d[p]},${d[p + 1]},${d[p + 2]})`,
+        estrella: d[p + 1] > 200, capa,
+        periodo: 1.8 + azar(i * 1.37 + capa * 11.1) * 3,
+        fase: azar(i * 2.11 + capa * 7.7) * Math.PI * 2
+      });
+    }
   }
   // En pantallas horizontales el lienzo toma la proporción del hueco disponible
   function ajustar() {
@@ -108,13 +138,21 @@
     ctx.translate(dx, 0);
     ctx.drawImage(base, 0, 0);
     agua(mov ? t / 1000 : 0);
-    // Estrellas y chispas en tres grupos: 3,1 / 4,7 / 6,3 s
-    [[3.1, 0], [4.7, 1.3], [6.3, 2.2]].forEach(([d, r], i) => {
-      const f = ((t / 1000 - r + d * 9) % d) / d;
-      ctx.globalAlpha = mov && f >= .55 ? .15 : 1;
-      if (luces[i].complete) ctx.drawImage(luces[i], 0, 0);
-      ctx.globalAlpha = 1;
+    // Cada estrella parpadea con su propio período y fase; las chispas de la fogata, por grupos
+    const ts = t / 1000;
+    estrellas.forEach(e => {
+      if (e.estrella) {
+        const pulso = .5 + .5 * Math.sin(ts * 2 * Math.PI / e.periodo + e.fase);
+        ctx.globalAlpha = mov ? .12 + .88 * pulso * pulso : 1;
+      } else {
+        const [d, r] = GRUPOS[e.capa];
+        const f = ((ts - r + d * 9) % d) / d;
+        ctx.globalAlpha = mov && f >= .55 ? .15 : 1;
+      }
+      ctx.fillStyle = e.color;
+      ctx.fillRect(e.x, e.y, 1, 1);
     });
+    ctx.globalAlpha = 1;
     if (mov) {
       const c300 = Math.floor(t / 300) % 3;                             // fogata: 3 cuadros
       for (let i = 0; i < 6; i++) px(cfg.fire - 5 + azar(i + c300 * 17) * 11, 171 - azar(i * 5 + c300) * 14, i % 2 ? '#ffe58a' : '#ff9a2e');
